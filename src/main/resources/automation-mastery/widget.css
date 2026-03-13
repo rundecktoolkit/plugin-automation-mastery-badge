@@ -1,0 +1,537 @@
+.automation-mastery-mount {
+  position: fixed;
+  top: 84px;
+  right: 24px;
+  width: min(420px, calc(100vw - 32px));
+  z-index: 99999;
+}
+
+.automation-mastery-mount[data-visibility='minimized'] {
+  width: auto;
+}
+
+.automation-mastery-mount[data-visibility='dismissed'] {
+  width: 0;
+}
+
+.automation-mastery-card {
+  --badge-border: #d9dee7;
+  --badge-text: #1e293b;
+  --badge-muted: #5b6470;
+  --tier-bronze: #a56b39;
+  --tier-silver: #79889a;
+  --tier-gold: #bf8b13;
+  --tier-platinum: #4a6e82;
+  --tier-diamond: #156f86;
+  border: 1px solid var(--badge-border);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 216, 107, 0.22), transparent 28%),
+    linear-gradient(135deg, #f8fafc, #eef4fb);
+  box-shadow: 0 16px 42px rgba(30, 41, 59, 0.12);
+  color: var(--badge-text);
+  overflow: hidden;
+}
+
+.automation-mastery-card[data-tier='Bronze'] {
+  --badge-tier-top: #d59862;
+  --badge-tier-bottom: #8d5427;
+  --badge-tier-glow: rgba(213, 152, 98, 0.45);
+  --badge-tier-edge: #f3d0b0;
+}
+
+.automation-mastery-card[data-tier='Silver'] {
+  --badge-tier-top: #d9e1ea;
+  --badge-tier-bottom: #718397;
+  --badge-tier-glow: rgba(173, 188, 206, 0.45);
+  --badge-tier-edge: #f7fbff;
+}
+
+.automation-mastery-card[data-tier='Gold'] {
+  --badge-tier-top: #ffd973;
+  --badge-tier-bottom: #b77708;
+  --badge-tier-glow: rgba(255, 204, 84, 0.48);
+  --badge-tier-edge: #fff3c2;
+}
+
+.automation-mastery-card[data-tier='Platinum'] {
+  --badge-tier-top: #8fc2d6;
+  --badge-tier-bottom: #49697d;
+  --badge-tier-glow: rgba(129, 182, 207, 0.46);
+  --badge-tier-edge: #d7eef8;
+}
+
+.automation-mastery-card[data-tier='Diamond'] {
+  --badge-tier-top: #90f0ff;
+  --badge-tier-bottom: #0d6b84;
+  --badge-tier-glow: rgba(98, 227, 255, 0.5);
+  --badge-tier-edge: #e0fdff;
+}
+
+.automation-mastery-mount .automation-mastery-card {
+  max-height: calc(100vh - 108px);
+  overflow: auto;
+}
+
+.automation-mastery-header,
+.automation-mastery-body,
+.automation-mastery-footer {
+  padding: 18px 20px;
+}
+
+.automation-mastery-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid rgba(217, 222, 231, 0.85);
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.92), transparent 28%),
+    radial-gradient(circle at 100% 0%, var(--badge-tier-glow, rgba(21, 111, 134, 0.18)), transparent 34%);
+}
+
+.automation-mastery-header-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.automation-mastery-header h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.automation-mastery-header-actions {
+  align-self: flex-start;
+}
+
+.automation-mastery-minimize-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(30, 41, 59, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #334155;
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.automation-mastery-minimize-button:hover:not(:disabled) {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.automation-mastery-minimize-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.automation-mastery-eyebrow,
+.automation-mastery-label,
+.automation-mastery-scope,
+.automation-mastery-user {
+  margin: 0;
+  color: var(--badge-muted);
+}
+
+.automation-mastery-eyebrow {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.automation-mastery-user {
+  margin-top: 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.automation-mastery-badge {
+  position: relative;
+  width: 124px;
+  min-width: 124px;
+  height: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.automation-mastery-badge--mini {
+  width: 48px;
+  min-width: 48px;
+  height: 52px;
+}
+
+.automation-mastery-badge--mini .automation-mastery-badge-glow {
+  inset: 6px;
+}
+
+.automation-mastery-badge--mini .automation-mastery-badge-core,
+.automation-mastery-badge--mini .automation-mastery-badge-svg {
+  width: 42px;
+  height: 48px;
+}
+
+.automation-mastery-badge--mini .automation-mastery-badge-ribbon {
+  top: -1px;
+  right: -8px;
+  padding: 2px 5px;
+  font-size: 0.65rem;
+}
+
+.automation-mastery-badge--mini .automation-mastery-badge-user {
+  top: 9px;
+  max-width: 34px;
+  font-size: 0.55rem;
+  padding: 1px 3px;
+}
+
+.automation-mastery-badge--mini .automation-mastery-badge-level {
+  bottom: 3px;
+  min-width: 22px;
+  padding: 1px 5px;
+  font-size: 0.65rem;
+}
+
+.automation-mastery-badge-glow {
+  position: absolute;
+  inset: 18px;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--badge-tier-glow, rgba(21, 111, 134, 0.3)), transparent 70%);
+  filter: blur(8px);
+}
+
+.automation-mastery-badge-core {
+  position: relative;
+  width: 96px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.automation-mastery-badge-svg {
+  width: 96px;
+  height: 108px;
+  display: block;
+}
+
+.automation-mastery-badge-shadow {
+  fill: rgba(15, 23, 42, 0.12);
+}
+
+.automation-mastery-badge-shape {
+  fill: url(#automationMasteryBadgeFill);
+  stroke: var(--badge-tier-edge, #f7fbff);
+  stroke-width: 3;
+}
+
+.automation-mastery-badge-inner {
+  fill: rgba(12, 20, 35, 0.17);
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.5;
+}
+
+.automation-mastery-badge-circuit {
+  fill: none;
+  stroke: rgba(255, 250, 237, 0.92);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.automation-mastery-badge-node {
+  fill: rgba(255, 250, 237, 0.96);
+}
+
+.automation-mastery-badge-ribbon {
+  position: absolute;
+  top: 10px;
+  right: -8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+  color: #f8fafc;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.automation-mastery-badge-level {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 42px;
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(9, 15, 27, 0.52);
+  color: #f8fafc;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.automation-mastery-badge-user {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 72px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 250, 237, 0.96);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: lowercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.automation-mastery-levels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.automation-mastery-levels strong,
+.automation-mastery-stat strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 1.8rem;
+}
+
+.automation-mastery-tier[data-tier='Bronze'] {
+  color: var(--tier-bronze);
+}
+
+.automation-mastery-tier[data-tier='Silver'] {
+  color: var(--tier-silver);
+}
+
+.automation-mastery-tier[data-tier='Gold'] {
+  color: var(--tier-gold);
+}
+
+.automation-mastery-tier[data-tier='Platinum'] {
+  color: var(--tier-platinum);
+}
+
+.automation-mastery-tier[data-tier='Diamond'] {
+  color: var(--tier-diamond);
+}
+
+.automation-mastery-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.automation-mastery-stat {
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(217, 222, 231, 0.8);
+}
+
+.automation-mastery-stat span {
+  display: block;
+  color: var(--badge-muted);
+  font-size: 1.2rem;
+}
+
+.automation-mastery-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(217, 222, 231, 0.85);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.automation-mastery-share-preview {
+  margin: 0;
+  color: var(--badge-muted);
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.automation-mastery-error-detail {
+  margin: 0;
+  color: #8a3b12;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.automation-mastery-share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.automation-mastery-share-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.automation-mastery-share-button--x {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.automation-mastery-share-button--x:hover,
+.automation-mastery-share-button--x:focus {
+  background: #020617;
+  color: #f8fafc;
+}
+
+.automation-mastery-share-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.automation-mastery-share-icon--linkedin {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  text-transform: lowercase;
+}
+
+.automation-mastery-share-icon--x {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.automation-mastery-medallion-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.automation-mastery-medallion {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 5px 5px;
+  border: 1px solid rgba(217, 222, 231, 0.92);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.96), transparent 34%),
+    linear-gradient(135deg, #f8fafc, #eef4fb);
+  box-shadow: 0 12px 32px rgba(30, 41, 59, 0.14);
+  color: var(--badge-text);
+  cursor: pointer;
+}
+
+.automation-mastery-medallion-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.automation-mastery-medallion-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.automation-mastery-medallion-tier {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.automation-mastery-medallion-dismiss {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(217, 222, 231, 0.92);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #475569;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@media (max-width: 960px) {
+  .automation-mastery-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .automation-mastery-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .automation-mastery-share-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .automation-mastery-mount {
+    top: 72px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+
+  .automation-mastery-levels,
+  .automation-mastery-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .automation-mastery-header {
+    align-items: flex-start;
+  }
+
+  .automation-mastery-header {
+    flex-wrap: wrap;
+  }
+
+  .automation-mastery-header-actions {
+    margin-left: auto;
+  }
+
+  .automation-mastery-badge {
+    width: 100px;
+    min-width: 100px;
+    height: 108px;
+  }
+
+  .automation-mastery-badge-core,
+  .automation-mastery-badge-svg {
+    width: 82px;
+    height: 92px;
+  }
+
+  .automation-mastery-medallion {
+    max-width: calc(100vw - 32px);
+  }
+}

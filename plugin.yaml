@@ -1,0 +1,11 @@
+name: Automation Mastery Badge
+version: 1.0
+rundeckPluginVersion: 1.2
+author: OpenAI Codex
+date: 2026-03-12
+providers:
+  - name: automation-mastery-plugin
+    service: UI
+    title: Automation Mastery Badge
+    description: Displays a dashboard badge for the logged-in user's Rundeck automation skill level and provides a LinkedIn share action.
+    plugin-type: java

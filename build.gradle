@@ -1,0 +1,119 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url "https://repo.grails.org/grails/core" }
+    }
+    dependencies {
+        classpath "org.grails:grails-gradle-plugin:$grailsGradlePluginVersion"
+        classpath "com.bertramlabs.plugins:asset-pipeline-gradle:$assetPluginVersion"
+    }
+}
+
+plugins {
+    id "org.springframework.boot" version "${springBootVersion}"
+    id "groovy"
+    id "java"
+}
+
+group = "com.rundeck.plugins"
+version = project.findProperty("version")
+
+apply plugin: "org.grails.grails-plugin"
+apply plugin: "asset-pipeline"
+apply plugin: "org.grails.grails-gsp"
+
+repositories {
+    mavenCentral()
+    maven { url "https://repo.grails.org/grails/core" }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+configurations {
+    developmentOnly
+    rundeckWar
+    runtimeClasspath {
+        extendsFrom developmentOnly
+    }
+}
+
+dependencies {
+    implementation "org.springframework.boot:spring-boot-autoconfigure"
+    implementation "org.springframework.boot:spring-boot-starter-log4j2"
+    implementation("org.grails:grails-core") {
+        exclude group: "org.yaml", module: "snakeyaml"
+    }
+    implementation "org.grails:grails-web-boot"
+    implementation "org.grails:grails-logging"
+    implementation "org.grails:grails-plugin-rest"
+    implementation "org.grails:grails-plugin-databinding"
+    implementation "org.grails:grails-plugin-i18n"
+    implementation "org.grails:grails-plugin-services"
+    implementation "org.grails:grails-plugin-url-mappings"
+    implementation "org.grails:grails-plugin-interceptors"
+    implementation "org.grails.plugins:gsp"
+    implementation "org.codehaus.groovy:groovy"
+    implementation "io.micronaut:micronaut-inject-groovy"
+    runtimeOnly "com.bertramlabs.plugins:asset-pipeline-grails:$assetPluginVersion"
+
+    compileOnly "org.rundeck:rundeck-core:$rundeckVersion"
+    compileOnly "org.rundeck:rundeck-authz-api:$rundeckVersion"
+    compileOnly "org.hibernate:hibernate-core:5.6.15.Final"
+    compileOnly "javax.servlet:javax.servlet-api:4.0.1"
+    rundeckWar "org.rundeck:rundeck:$rundeckVersion@war"
+
+    testImplementation "org.grails:grails-gorm-testing-support"
+    testImplementation "org.grails:grails-web-testing-support"
+}
+
+bootJar.enabled = false
+bootRun.enabled = false
+
+jar {
+    archiveBaseName.set("automation-mastery-plugin")
+    archiveClassifier.set("")
+    manifest {
+        attributes(
+            "Rundeck-Plugin-Classnames": "com.rundeck.plugins.automationmastery.AutomationMasteryUiPlugin",
+            "Rundeck-Plugin-File-Version": project.version,
+            "Rundeck-Plugin-Version": "1.2",
+            "Rundeck-Plugin-Archive": "true",
+            "Rundeck-Plugin-Name": "automation-mastery-plugin",
+            "Rundeck-Plugin-Description": "Dashboard widget that calculates and displays an Automation Mastery badge for the logged-in user.",
+            "Rundeck-Plugin-Author": "OpenAI Codex",
+            "Rundeck-Plugin-Rundeck-Compatibility-Version": "5.x",
+            "Rundeck-Plugin-Tags": "UI,dashboard,badge,automation,linkedin",
+            "Rundeck-Plugin-Target-Host-Compatibility": "all",
+            "Rundeck-Plugin-Resources": "automation-mastery/widget.js, automation-mastery/widget.css, automation-mastery/widget.html"
+        )
+    }
+}
+
+assets {
+    packagePlugin = true
+}
+
+def explodedRundeckWarDir = layout.buildDirectory.dir("rundeck-war")
+
+tasks.register("prepareRundeckWarClasspath", Copy) {
+    from {
+        configurations.rundeckWar.collect { zipTree(it) }
+    }
+    into explodedRundeckWarDir
+}
+
+dependencies {
+    compileOnly files(explodedRundeckWarDir.map { it.dir("WEB-INF/classes") })
+    compileOnly fileTree(dir: explodedRundeckWarDir.get().dir("WEB-INF/lib").asFile, exclude: ["groovy-*.jar"])
+}
+
+tasks.named("compileJava") {
+    dependsOn tasks.named("prepareRundeckWarClasspath")
+}
+
+tasks.named("compileGroovy") {
+    dependsOn tasks.named("prepareRundeckWarClasspath")
+}
